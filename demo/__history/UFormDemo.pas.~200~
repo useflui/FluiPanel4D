@@ -1,0 +1,105 @@
+unit UFormDemo;
+
+interface
+
+uses
+  System.TypInfo,
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls,
+  Vcl.ExtCtrls, Vcl.Imaging.pngimage, Vcl.ComCtrls, Vcl.ActnMan,
+  Vcl.ActnColorMaps, FluiPanel4D;
+
+
+type
+  TFormDemo = class(TForm)
+    lbTitleSettings: TLabel;
+    tbarRounding: TTrackBar;
+    lbTitleRounding: TLabel;
+    rboxPosition: TRadioGroup;
+    lbTitlePosition: TLabel;
+    imgFlui: TImage;
+    rboxType: TRadioGroup;
+    Label3: TLabel;
+    Label4: TLabel;
+    cboxColorBackground: TColorBox;
+    cboxColorBorderColor: TColorBox;
+    Label5: TLabel;
+    FluiPanelPREVIEW: TFluiPanel;
+    Label1: TLabel;
+    procedure btnShowToastClick(Sender: TObject);
+    procedure tbarRoundingChange(Sender: TObject);
+    procedure edtDurationValueChange(Sender: TObject);
+    procedure imgForToastClick(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FormDemo: TFormDemo;
+
+implementation
+
+{$R *.dfm}
+
+
+procedure TFormDemo.btnShowToastClick(Sender: TObject);
+var
+  SelectedTypeName: String;
+  ToastType: TFluiToastType;
+  ToastPosition : TFluiToastPosition;
+begin
+
+  // Type string to Toast
+  SelectedTypeName := rboxType.Items[rboxType.ItemIndex];
+  ToastType := TEnumHelper.StringToEnum<TFluiToastType>(SelectedTypeName, ftCustom);
+
+
+  // Position Toast
+  ToastPosition := TEnumHelper.StringToEnum<TFluiToastPosition>(
+    rboxPosition.Items[rboxPosition.ItemIndex],
+    ftpBottomRight
+  );
+
+
+  // Show New Toast
+  FluiToast1.New
+            .BackgroundColor(cboxColorBackground.Selected)
+            .BorderColor(cboxColorBorderColor.Selected)
+            .Image(imgForToast.Picture)
+            .Title(edtTitle.Text)
+            .TitleColor(cboxColorTitle.Selected)
+            .Message(edtMessage.Text)
+            .MessageColor(cboxColorMessage.Selected)
+            .Duration(tbarDuration.Position)
+            .Rounding(tbarRounding.Position)
+            .Position(ToastPosition)
+            .ToastType(ToastType)
+            .Show;
+end;
+
+
+
+
+
+
+procedure TFormDemo.edtDurationValueChange(Sender: TObject);
+begin
+  tbarDuration.Position := StrToInt(edtDurationValue.Text);
+end;
+
+procedure TFormDemo.imgForToastClick(Sender: TObject);
+begin
+  fileOdlgImage.Execute;
+
+  imgForToast.Picture.LoadFromFile( fileOdlgImage.FileName );
+end;
+
+procedure TFormDemo.tbarRoundingChange(Sender: TObject);
+begin
+  lbTitleRounding.Caption := 'Rounding: ' + tbarRounding.Position.ToString;
+  FluiPanelPREVIEW.Rounding := tbarRounding.Position;
+end;
+
+end.

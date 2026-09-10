@@ -1,0 +1,308 @@
+object FormDemo: TFormDemo
+  Left = 0
+  Top = 0
+  Caption = 'FluiPanel4D - Demo'
+  ClientHeight = 611
+  ClientWidth = 895
+  Color = clWhite
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  OldCreateOrder = True
+  Position = poMainFormCenter
+  OnCreate = FormCreate
+  PixelsPerInch = 96
+  TextHeight = 15
+  object lbTitleSettings: TLabel
+    Left = 244
+    Top = 31
+    Width = 180
+    Height = 32
+    Caption = 'Settings | Props'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -24
+    Font.Name = 'Segoe UI'
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object pnlPreviewContainer: TPanel
+    Left = 445
+    Top = 0
+    Width = 450
+    Height = 611
+    Align = alRight
+    BevelOuter = bvNone
+    Color = 16316664
+    ParentBackground = False
+    TabOrder = 0
+    ExplicitLeft = 400
+    ExplicitHeight = 580
+    object FluiPanelPREVIEW: TFluiPanel
+      Left = 75
+      Top = 180
+      Width = 300
+      Height = 150
+      Rounding = 20
+      BorderColor = clSilver
+      BorderWidth = 1.000000000000000000
+      DropShadowAlpha = 100
+      Caption = 'FluiPanel4D'
+      Color = clWhite
+      DoubleBuffered = True
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Segoe UI'
+      Font.Style = [fsBold]
+      ParentDoubleBuffered = False
+      ParentFont = False
+      TabOrder = 0
+    end
+  end
+  object ScrollBox1: TScrollBox
+    Left = 0
+    Top = 104
+    Width = 400
+    Height = 507
+    Align = alCustom
+    Anchors = [akLeft, akTop, akBottom]
+    BevelInner = bvNone
+    BevelOuter = bvNone
+    BorderStyle = bsNone
+    TabOrder = 1
+    object gbBasic: TGroupBox
+      Left = 10
+      Top = 10
+      Width = 360
+      Height = 160
+      Caption = ' Basic Setup '
+      TabOrder = 0
+      object Label1: TLabel
+        Left = 15
+        Top = 25
+        Width = 96
+        Height = 15
+        Caption = 'Background Color'
+      end
+      object lbTitleRounding: TLabel
+        Left = 15
+        Top = 75
+        Width = 70
+        Height = 15
+        Caption = 'Rounding: 20'
+      end
+      object Label2: TLabel
+        Left = 180
+        Top = 75
+        Width = 44
+        Height = 15
+        Caption = 'Corners:'
+      end
+      object cbColor: TColorBox
+        Left = 15
+        Top = 45
+        Width = 140
+        Height = 22
+        Selected = clWhite
+        TabOrder = 0
+        OnChange = cbColorChange
+      end
+      object tbarRounding: TTrackBar
+        Left = 10
+        Top = 95
+        Width = 150
+        Height = 35
+        Max = 100
+        Position = 20
+        TabOrder = 1
+        OnChange = tbarRoundingChange
+      end
+      object chkTL: TCheckBox
+        Left = 180
+        Top = 95
+        Width = 70
+        Height = 17
+        Caption = 'TopLeft'
+        Checked = True
+        State = cbChecked
+        TabOrder = 2
+        OnClick = CornerCheckClick
+      end
+      object chkTR: TCheckBox
+        Left = 260
+        Top = 95
+        Width = 70
+        Height = 17
+        Caption = 'TopRight'
+        Checked = True
+        State = cbChecked
+        TabOrder = 3
+        OnClick = CornerCheckClick
+      end
+      object chkBL: TCheckBox
+        Left = 180
+        Top = 120
+        Width = 70
+        Height = 17
+        Caption = 'BotLeft'
+        Checked = True
+        State = cbChecked
+        TabOrder = 4
+        OnClick = CornerCheckClick
+      end
+      object chkBR: TCheckBox
+        Left = 260
+        Top = 120
+        Width = 80
+        Height = 17
+        Caption = 'BotRight'
+        Checked = True
+        State = cbChecked
+        TabOrder = 5
+        OnClick = CornerCheckClick
+      end
+    end
+    object gbBorder: TGroupBox
+      Left = 10
+      Top = 180
+      Width = 360
+      Height = 85
+      Caption = ' Border '
+      TabOrder = 1
+      object Label3: TLabel
+        Left = 15
+        Top = 25
+        Width = 67
+        Height = 15
+        Caption = 'Border Color'
+      end
+      object lbBorderWidth: TLabel
+        Left = 180
+        Top = 25
+        Width = 44
+        Height = 15
+        Caption = 'Width: 1'
+      end
+      object cbBorderColor: TColorBox
+        Left = 15
+        Top = 45
+        Width = 140
+        Height = 22
+        Selected = clSilver
+        TabOrder = 0
+        OnChange = cbBorderColorChange
+      end
+      object tbarBorderWidth: TTrackBar
+        Left = 175
+        Top = 45
+        Width = 150
+        Height = 35
+        Max = 15
+        Position = 1
+        TabOrder = 1
+        OnChange = tbarBorderWidthChange
+      end
+    end
+    object gbGradient: TGroupBox
+      Left = 10
+      Top = 275
+      Width = 360
+      Height = 110
+      Caption = ' Background Gradient '
+      TabOrder = 2
+      object Label4: TLabel
+        Left = 15
+        Top = 50
+        Width = 56
+        Height = 15
+        Caption = 'Color Start'
+      end
+      object Label5: TLabel
+        Left = 135
+        Top = 50
+        Width = 52
+        Height = 15
+        Caption = 'Color End'
+      end
+      object Label6: TLabel
+        Left = 255
+        Top = 50
+        Width = 48
+        Height = 15
+        Caption = 'Direction'
+      end
+      object chkEnableGradient: TCheckBox
+        Left = 15
+        Top = 25
+        Width = 150
+        Height = 17
+        Caption = 'Enable Gradient'
+        TabOrder = 0
+        OnClick = chkEnableGradientClick
+      end
+      object cbGradStart: TColorBox
+        Left = 15
+        Top = 70
+        Width = 100
+        Height = 22
+        Selected = clScrollBar
+        TabOrder = 1
+        OnChange = GradientChange
+      end
+      object cbGradEnd: TColorBox
+        Left = 135
+        Top = 70
+        Width = 100
+        Height = 22
+        Selected = clScrollBar
+        TabOrder = 2
+        OnChange = GradientChange
+      end
+      object cbbGradDirection: TComboBox
+        Left = 255
+        Top = 70
+        Width = 90
+        Height = 23
+        Style = csDropDownList
+        ItemIndex = 0
+        TabOrder = 3
+        Text = 'Vertical'
+        OnChange = GradientChange
+        Items.Strings = (
+          'Vertical'
+          'Horizontal'
+          'Diagonal 1'
+          'Diagonal 2')
+      end
+    end
+    object gbShadows: TGroupBox
+      Left = 10
+      Top = 395
+      Width = 360
+      Height = 100
+      Caption = ' Shadows '
+      TabOrder = 3
+      object chkDropShadow: TCheckBox
+        Left = 15
+        Top = 30
+        Width = 150
+        Height = 17
+        Caption = 'Enable Drop Shadow'
+        TabOrder = 0
+        OnClick = ShadowChange
+      end
+      object chkInnerShadow: TCheckBox
+        Left = 15
+        Top = 60
+        Width = 150
+        Height = 17
+        Caption = 'Enable Inner Shadow'
+        TabOrder = 1
+        OnClick = ShadowChange
+      end
+    end
+  end
+end

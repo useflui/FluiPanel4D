@@ -6,6 +6,9 @@
 
 O **FluiPanel4D** é um componente de painel arredondado de alta qualidade para Delphi (VCL), desenvolvido para trazer um visual moderno e refinado às suas aplicações. Utilizando GDI+ para renderização de alta precisão e *Window Regions* para clipping real de conteúdo, ele entrega um acabamento profissional comparável aos componentes premium do mercado.
 
+<div align="center">
+  <img src="assets/demostration.gif" width="700">
+</div>
 
 ## ✨ Características e Recursos
 
